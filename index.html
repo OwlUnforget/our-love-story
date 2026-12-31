@@ -46,6 +46,15 @@
     .moment-date{color:#d9a9ef;font-size:10px;letter-spacing:2px;margin-bottom:10px}
     .moment h3{font-size:16px;font-weight:500;margin-bottom:9px}
     .moment p{color:var(--muted);font-size:12px;line-height:1.9}
+    .counter-section{padding-top:90px;padding-bottom:100px;background:radial-gradient(ellipse at 50% 50%,#56306c42,transparent 65%)}
+    .counter-card{max-width:760px;margin:0 auto;padding:clamp(25px,5vw,48px);border:1px solid #d5a5ef45;border-radius:26px;background:linear-gradient(145deg,#30203f99,#1b1229cc);box-shadow:0 20px 80px #0003}
+    .counter-date{margin:0 auto 30px;color:#d9a9ef;font-size:11px;letter-spacing:3px}
+    .counter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .counter-unit{padding:20px 8px;border:1px solid #d5a5ef2b;border-radius:17px;background:#ffffff08}
+    .counter-value{display:block;color:#f0d4ff;font-size:clamp(27px,6vw,48px);font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums;text-shadow:0 0 22px #d58aff55}
+    .counter-label{display:block;margin-top:9px;color:#cbb8da;font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
+    .counter-caption{margin:25px auto 0;color:#e1d4e9;font:400 clamp(25px,4vw,36px)/1.45 "Great Vibes",cursive}
+    @media(max-width:520px){.counter-grid{gap:7px}.counter-unit{padding:16px 4px}.counter-label{font-size:8px;letter-spacing:.5px}}
     .letter-card{max-width:650px;margin:auto;padding:clamp(26px,5vw,48px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#30203fbb,#1b1229cc);box-shadow:0 20px 80px #0003}
     .letter-card p{color:#e1d4e9;font-size:13px;line-height:2.1;font-weight:300;min-height:150px;white-space:pre-line}
     .signature{margin-top:24px;color:var(--pink);font:36px "Great Vibes",cursive}
@@ -87,7 +96,7 @@
 <body>
   <div class="sky" id="sky" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
   <nav aria-label="Навигация">
-    <a href="#home">ГЛАВНАЯ</a><a href="#story">НАША ИСТОРИЯ</a><a href="#letter">ПИСЬМО</a><a href="#video">ВИДЕО</a><a href="#wish">ЖЕЛАНИЕ</a>
+    <a href="#home">ГЛАВНАЯ</a><a href="#story">НАША ИСТОРИЯ</a><a href="#counter">НАШИ ДНИ</a><a href="#letter">ПИСЬМО</a><a href="#video">ВИДЕО</a><a href="#wish">ЖЕЛАНИЕ</a>
   </nav>
   <main>
     <section class="hero" id="home">
@@ -105,6 +114,23 @@
         <p class="section-intro">Есть даты, которые становятся особенными. Для меня одна из них — 16 апреля 2025 года. День, с которого началась наша общая история.</p>
         <div class="timeline">
           <div class="moment"><div class="moment-date">16 АПРЕЛЯ 2025</div><h3>Начало нашей истории ♡</h3><p>С этого дня у меня появилось наше маленькое «мы». И впереди ещё столько страниц, которые нам предстоит написать вместе.</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="counter" class="counter-section">
+      <div class="section-inner">
+        <div class="section-kicker">Каждый день — часть нашей истории</div>
+        <h2>Сколько длится наше «мы»</h2>
+        <p class="section-intro">С 16 апреля 2025 года время складывается в воспоминания, улыбки и моменты, которые хочется хранить.</p>
+        <div class="counter-card">
+          <div class="counter-date">НАЧАЛО НАШЕЙ ИСТОРИИ · 16.04.2025 ♡</div>
+          <div class="counter-grid" role="group" aria-label="Время с начала нашей истории">
+            <div class="counter-unit"><span class="counter-value" id="counterDays">—</span><span class="counter-label">дней</span></div>
+            <div class="counter-unit"><span class="counter-value" id="counterHours">—</span><span class="counter-label">часов</span></div>
+            <div class="counter-unit"><span class="counter-value" id="counterMinutes">—</span><span class="counter-label">минут</span></div>
+            <div class="counter-unit"><span class="counter-value" id="counterSeconds">—</span><span class="counter-label">секунд</span></div>
+          </div>
+          <p class="counter-caption">И это только начало нашей истории… ♡</p>
         </div>
       </div>
     </section>
@@ -168,6 +194,10 @@
     for(let i=0;i<100;i++){const s=document.createElement('i');s.className='star';const size=Math.random()*2+1;s.style.width=size+'px';s.style.height=size+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';sky.appendChild(s)}
     function snow(){const f=document.createElement('span');f.className='snow';f.textContent=Math.random()>.5?'❄':'✧';f.style.left=Math.random()*100+'vw';f.style.fontSize=(Math.random()*9+8)+'px';f.style.animationDuration=(Math.random()*5+6)+'s';document.body.appendChild(f);setTimeout(()=>f.remove(),12000)}
     if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(snow,500);
+    const relationshipStart=new Date(2025,3,16,0,0,0);
+    const counterParts={days:document.getElementById('counterDays'),hours:document.getElementById('counterHours'),minutes:document.getElementById('counterMinutes'),seconds:document.getElementById('counterSeconds')};
+    function updateRelationshipCounter(){const elapsed=Math.max(0,Date.now()-relationshipStart.getTime());const totalSeconds=Math.floor(elapsed/1000);counterParts.days.textContent=Math.floor(totalSeconds/86400).toLocaleString('ru-RU');counterParts.hours.textContent=String(Math.floor(totalSeconds%86400/3600)).padStart(2,'0');counterParts.minutes.textContent=String(Math.floor(totalSeconds%3600/60)).padStart(2,'0');counterParts.seconds.textContent=String(totalSeconds%60).padStart(2,'0')}
+    updateRelationshipCounter();setInterval(updateRelationshipCounter,1000);
     const revealWish=document.getElementById('revealWish');
     revealWish.addEventListener('click',()=>{const stage=document.getElementById('wishStage');stage.classList.add('revealed');document.getElementById('wishAnswer').classList.add('visible');document.getElementById('wishSubtext').classList.add('visible');revealWish.textContent='МОЁ ЖЕЛАНИЕ ДЛЯ НАС ♡';revealWish.disabled=true;revealWish.style.opacity='.75'});
     const message='С Новым годом, моя любимая! ❤️\n\nЯ хочу поблагодарить тебя за то, что ты стала частью моей жизни. За каждый момент, за улыбки, за тепло и за всё хорошее, что связано с тобой.\n\nЯ не знаю, каким будет каждый следующий день, но знаю одно: мне очень хочется встречать их рядом с тобой. Пусть в новом году у тебя будет больше счастья, спокойствия, вдохновения и исполнения самых заветных желаний. А я постараюсь делать всё, чтобы рядом со мной ты чаще улыбалась.\n\nЯ люблю тебя. И это только начало нашей истории.';
