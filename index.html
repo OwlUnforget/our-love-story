@@ -60,6 +60,22 @@
     .quote cite{display:block;margin-top:12px;color:#c6afda;font:10px Montserrat,sans-serif;letter-spacing:2px;text-transform:uppercase}
     .video-note{margin-top:16px;color:#9e8eae;font-size:10px;line-height:1.8}
     .video-note a{color:#d9a9ef}
+    .wish-section{min-height:760px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#56306c55,transparent 58%)}
+    .wish-inner{width:min(100%,760px);margin:auto;text-align:center}
+    .wish-stage{position:relative;width:min(100%,520px);margin:8px auto 24px;aspect-ratio:1.35;display:grid;place-items:center}
+    .wish-art{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 18px #dca4ff55)}
+    .wish-art .constellation-line{fill:none;stroke:#e8c5ff;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:500;stroke-dashoffset:500;opacity:0;transition:stroke-dashoffset 2.2s ease,opacity .7s ease}
+    .wish-art .heart-shape{fill:#e9aaff;fill-opacity:0;stroke:#f5dcff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:500;stroke-dashoffset:500;transition:stroke-dashoffset 2.5s ease .5s,fill-opacity 1.2s ease 2.3s}
+    .wish-art .constellation-dot{fill:#fff;opacity:.15;transition:opacity 1s ease;filter:drop-shadow(0 0 5px #fff)}
+    .wish-stage.revealed .constellation-line{stroke-dashoffset:0;opacity:.95}
+    .wish-stage.revealed .heart-shape{stroke-dashoffset:0;fill-opacity:.16}
+    .wish-stage.revealed .constellation-dot{opacity:1}
+    .wish-prompt{color:#e6d4f1;font:400 clamp(27px,5vw,39px)/1.4 "Great Vibes",cursive;margin:0 auto 20px}
+    .wish-answer{max-width:570px;margin:22px auto 0;color:#f1ddff;font:400 clamp(30px,5vw,43px)/1.45 "Great Vibes",cursive;opacity:0;transform:translateY(12px);transition:opacity 1.1s ease,transform 1.1s ease}
+    .wish-answer.visible{opacity:1;transform:translateY(0)}
+    .wish-subtext{margin:12px auto 0;color:#cbb8da;font-size:11px;line-height:1.9;opacity:0;transition:opacity 1.2s ease .35s}
+    .wish-subtext.visible{opacity:1}
+    .wish-button{margin-top:8px}
     .final{padding-bottom:125px}
     .final-heart{font-size:34px;color:#efcaff;margin:22px 0;text-shadow:0 0 24px #d58aff}
     .footer{position:relative;z-index:2;padding:22px;text-align:center;color:#a895b8;font-size:9px;letter-spacing:2px;border-top:1px solid #ffffff0d}
@@ -71,7 +87,7 @@
 <body>
   <div class="sky" id="sky" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
   <nav aria-label="Навигация">
-    <a href="#home">ГЛАВНАЯ</a><a href="#story">НАША ИСТОРИЯ</a><a href="#letter">ПИСЬМО</a><a href="#video">ВИДЕО</a><a href="#reasons">ПРИЧИНЫ</a>
+    <a href="#home">ГЛАВНАЯ</a><a href="#story">НАША ИСТОРИЯ</a><a href="#letter">ПИСЬМО</a><a href="#video">ВИДЕО</a><a href="#wish">ЖЕЛАНИЕ</a><a href="#reasons">ПРИЧИНЫ</a>
   </nav>
   <main>
     <section class="hero" id="home">
@@ -114,6 +130,29 @@
         <p class="video-note">Выбранный тобой момент из YouTube Shorts. <a href="https://www.youtube.com/shorts/hpcpe6pUJjU" target="_blank" rel="noopener noreferrer">Открыть оригинал</a>.</p>
       </div>
     </section>
+    <section id="wish" class="wish-section">
+      <div class="wish-inner">
+        <div class="section-kicker">Одно маленькое желание</div>
+        <h2>Знаешь, что я загадал?</h2>
+        <p class="wish-prompt">На этот новый год…</p>
+        <div class="wish-stage" id="wishStage" aria-label="Созвездие звёзд, складывающееся в сердце">
+          <svg class="wish-art" viewBox="0 0 520 385" role="img" aria-labelledby="wishSvgTitle">
+            <title id="wishSvgTitle">Звёзды соединяются в сердце</title>
+            <g class="constellation-line">
+              <path d="M92 110 L160 66 L218 105 L260 48 L312 100 L374 66 L430 120 L386 190 L430 255 L350 300 L260 340 L170 300 L90 250 L132 180 Z"/>
+              <path d="M132 180 L218 105 L260 190 L312 100 L386 190 L350 300 L260 340 L170 300 L132 180 M92 110 L132 180 L90 250 M430 120 L386 190 L430 255"/>
+            </g>
+            <g>
+              <circle class="constellation-dot" cx="92" cy="110" r="3"/><circle class="constellation-dot" cx="160" cy="66" r="3"/><circle class="constellation-dot" cx="218" cy="105" r="3"/><circle class="constellation-dot" cx="260" cy="48" r="3.5"/><circle class="constellation-dot" cx="312" cy="100" r="3"/><circle class="constellation-dot" cx="374" cy="66" r="3"/><circle class="constellation-dot" cx="430" cy="120" r="3"/><circle class="constellation-dot" cx="386" cy="190" r="3"/><circle class="constellation-dot" cx="430" cy="255" r="3"/><circle class="constellation-dot" cx="350" cy="300" r="3"/><circle class="constellation-dot" cx="260" cy="340" r="3.5"/><circle class="constellation-dot" cx="170" cy="300" r="3"/><circle class="constellation-dot" cx="90" cy="250" r="3"/><circle class="constellation-dot" cx="132" cy="180" r="3"/>
+            </g>
+            <path class="heart-shape" d="M260 278 C235 254 166 209 166 155 C166 111 219 93 260 139 C301 93 354 111 354 155 C354 209 285 254 260 278 Z"/>
+          </svg>
+        </div>
+        <button class="wish-button" id="revealWish" type="button">УЗНАТЬ МОЁ ЖЕЛАНИЕ</button>
+        <p class="wish-answer" id="wishAnswer" aria-live="polite">Я загадал, чтобы у нас было ещё много счастливых лет вместе. ♡</p>
+        <p class="wish-subtext" id="wishSubtext">Чтобы мы чаще улыбались, поддерживали друг друга и создавали воспоминания, которые захочется беречь всю жизнь.</p>
+      </div>
+    </section>
     <section id="reasons">
       <div class="section-inner">
         <div class="section-kicker">И это только начало</div><h2>Причины, почему я тебя люблю</h2>
@@ -149,6 +188,8 @@
     for(let i=0;i<100;i++){const s=document.createElement('i');s.className='star';const size=Math.random()*2+1;s.style.width=size+'px';s.style.height=size+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';sky.appendChild(s)}
     function snow(){const f=document.createElement('span');f.className='snow';f.textContent=Math.random()>.5?'❄':'✧';f.style.left=Math.random()*100+'vw';f.style.fontSize=(Math.random()*9+8)+'px';f.style.animationDuration=(Math.random()*5+6)+'s';document.body.appendChild(f);setTimeout(()=>f.remove(),12000)}
     if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(snow,500);
+    const revealWish=document.getElementById('revealWish');
+    revealWish.addEventListener('click',()=>{const stage=document.getElementById('wishStage');stage.classList.add('revealed');document.getElementById('wishAnswer').classList.add('visible');document.getElementById('wishSubtext').classList.add('visible');revealWish.textContent='МОЁ ЖЕЛАНИЕ ДЛЯ НАС ♡';revealWish.disabled=true;revealWish.style.opacity='.75'});
     const message='С Новым годом, моя любимая! ❤️\n\nЯ хочу поблагодарить тебя за то, что ты стала частью моей жизни. За каждый момент, за улыбки, за тепло и за всё хорошее, что связано с тобой.\n\nЯ не знаю, каким будет каждый следующий день, но знаю одно: мне очень хочется встречать их рядом с тобой. Пусть в новом году у тебя будет больше счастья, спокойствия, вдохновения и исполнения самых заветных желаний. А я постараюсь делать всё, чтобы рядом со мной ты чаще улыбалась.\n\nЯ люблю тебя. И это только начало нашей истории.';
     const letterText=document.getElementById('letterText');const signature=document.getElementById('signature');const letterButton=document.getElementById('openLetter');let typing=false;
     letterButton.addEventListener('click',()=>{if(typing)return;typing=true;letterButton.hidden=true;letterText.textContent='';let i=0;function type(){if(i<message.length){letterText.textContent+=message[i++];setTimeout(type,24)}else{signature.hidden=false;typing=false}}type()});
