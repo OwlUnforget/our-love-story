@@ -10,79 +10,130 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root{--bg:#100b20;--pink:#efcaff;--muted:#d1c2df;--line:#d5a5ef35}
     *{box-sizing:border-box;margin:0;padding:0}
-    body{min-height:100vh;overflow:hidden;color:#fff;font-family:Montserrat,sans-serif;background:radial-gradient(ellipse at 50% 38%,#402452 0%,transparent 48%),linear-gradient(145deg,#100b20,#21112f 55%,#100b20)}
-    .sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
-    .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite alternate}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{min-height:100vh;color:#fff;font-family:Montserrat,sans-serif;background:radial-gradient(ellipse at 50% 12%,#402452 0%,transparent 42%),linear-gradient(145deg,#100b20,#21112f 55%,#100b20);overflow-x:hidden}
+    .sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+    .star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite alternate}
     @keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:.9;transform:scale(1.4)}}
-    .snow{position:fixed;top:-20px;color:#fff;opacity:.7;pointer-events:none;animation:fall linear forwards}
+    .snow{position:fixed;top:-20px;color:#fff;opacity:.7;pointer-events:none;z-index:8;animation:fall linear forwards}
     @keyframes fall{to{transform:translate3d(35px,110vh,0) rotate(360deg);opacity:0}}
-    .glow{position:fixed;width:380px;height:380px;border-radius:50%;background:#a45acb;filter:blur(130px);opacity:.13;left:50%;top:48%;transform:translate(-50%,-50%);pointer-events:none}
-    main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:30px 22px;text-align:center}
-    .content{max-width:760px;animation:appear 1.3s ease both}
+    .glow{position:fixed;width:380px;height:380px;border-radius:50%;background:#a45acb;filter:blur(130px);opacity:.13;left:50%;top:48%;transform:translate(-50%,-50%);pointer-events:none;z-index:0}
+    nav{position:fixed;z-index:10;top:0;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,34px);padding:19px 16px;background:#100b20b8;border-bottom:1px solid #ffffff0d;backdrop-filter:blur(14px)}
+    nav a{color:#d9c8e5;text-decoration:none;font-size:10px;letter-spacing:1px;transition:color .2s}
+    nav a:hover{color:#fff}
+    section{position:relative;z-index:1;padding:105px 22px;scroll-margin-top:55px}
+    .hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding-top:115px}
+    .content{max-width:760px;animation:appear 1.2s ease both}
     @keyframes appear{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-    .eyebrow{margin-bottom:28px;color:#d7b6ed;font-size:10px;letter-spacing:5px;text-transform:uppercase}
-    .heart{display:inline-block;margin-bottom:18px;font-size:48px;color:#f2caff;text-shadow:0 0 25px #d58aff;animation:pulse 2.2s ease-in-out infinite}
+    .eyebrow{margin-bottom:25px;color:#d7b6ed;font-size:10px;letter-spacing:4px;text-transform:uppercase}
+    .heart{display:inline-block;margin-bottom:15px;font-size:46px;color:#f2caff;text-shadow:0 0 25px #d58aff;animation:pulse 2.2s ease-in-out infinite}
     @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
     h1{font-family:"Great Vibes",cursive;font-size:clamp(58px,10vw,100px);font-weight:400;line-height:1.12;background:linear-gradient(90deg,#fff,#e8baff,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:22px}
-    .subtitle{max-width:570px;margin:auto;color:#d1c2df;font-size:13px;font-weight:300;line-height:2;letter-spacing:.35px}
+    .subtitle{max-width:570px;margin:auto;color:var(--muted);font-size:13px;font-weight:300;line-height:2;letter-spacing:.35px}
     .date{margin:28px 0 38px;color:#d9a9ef;font-size:11px;letter-spacing:3px}
-    button{padding:16px 30px;border:1px solid rgba(235,190,255,.55);border-radius:50px;background:linear-gradient(135deg,#a76acb,#74469d);color:#fff;font:500 10px Montserrat,sans-serif;letter-spacing:2px;cursor:pointer;box-shadow:0 8px 35px #a76acb30;transition:transform .25s,box-shadow .25s}
+    button{padding:15px 27px;border:1px solid #ebbfff88;border-radius:50px;background:linear-gradient(135deg,#a76acb,#74469d);color:#fff;font:500 10px Montserrat,sans-serif;letter-spacing:1.7px;cursor:pointer;box-shadow:0 8px 35px #a76acb30;transition:transform .25s,box-shadow .25s}
     button:hover{transform:translateY(-3px);box-shadow:0 12px 40px #c28ae966}
-    button:focus-visible{outline:2px solid #fff;outline-offset:5px}
-    .footer{position:fixed;z-index:2;bottom:22px;left:0;right:0;text-align:center;color:#a895b8;font-size:9px;letter-spacing:2px}
-    .modal{position:fixed;z-index:5;inset:0;display:none;place-items:center;padding:22px;background:#0c0818c9;backdrop-filter:blur(9px)}
-    .modal.open{display:grid}
-    .letter{position:relative;width:min(100%,480px);padding:38px 28px;border:1px solid #d5a5ef55;border-radius:24px;background:linear-gradient(145deg,#30203f,#1b1229);box-shadow:0 20px 80px #0008;text-align:center;animation:appear .35s ease both}
-    .letter h2{font:400 44px "Great Vibes",cursive;color:#efcaff;margin-bottom:15px}
-    .letter p{font-size:13px;line-height:1.9;color:#e1d4e9}
-    .close{margin-top:24px;padding:12px 22px;background:transparent}
-    @media(max-width:480px){.eyebrow{letter-spacing:3px}.subtitle{font-size:12px}.date{font-size:10px;letter-spacing:2px}.letter{padding:32px 22px}}
+    button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:5px}
+    .section-inner{width:min(100%,850px);margin:auto;text-align:center}
+    .section-kicker{color:#d9a9ef;font-size:10px;letter-spacing:4px;text-transform:uppercase;margin-bottom:15px}
+    h2{font:400 clamp(42px,7vw,62px) "Great Vibes",cursive;color:var(--pink);margin-bottom:20px}
+    .section-intro{max-width:590px;margin:0 auto 38px;color:var(--muted);font-size:13px;line-height:2;font-weight:300}
+    .timeline{position:relative;max-width:580px;margin:0 auto;text-align:left;padding:5px 0 5px 28px;border-left:1px solid #d9a9ef66}
+    .moment{position:relative;padding:0 0 0 22px}
+    .moment:before{content:"";position:absolute;left:-34px;top:7px;width:11px;height:11px;border-radius:50%;background:#e8baff;box-shadow:0 0 17px #d58aff}
+    .moment-date{color:#d9a9ef;font-size:10px;letter-spacing:2px;margin-bottom:10px}
+    .moment h3{font-size:16px;font-weight:500;margin-bottom:9px}
+    .moment p{color:var(--muted);font-size:12px;line-height:1.9}
+    .letter-card{max-width:650px;margin:auto;padding:clamp(26px,5vw,48px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#30203fbb,#1b1229cc);box-shadow:0 20px 80px #0003}
+    .letter-card p{color:#e1d4e9;font-size:13px;line-height:2.1;font-weight:300;min-height:150px;white-space:pre-line}
+    .signature{margin-top:24px;color:var(--pink);font:36px "Great Vibes",cursive}
+    .reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;text-align:left}
+    .reason{min-height:118px;padding:20px;border:1px solid #d5a5ef2b;border-radius:17px;background:#ffffff08}
+    .reason span{display:block;color:#e8baff;font-size:19px;margin-bottom:13px}
+    .reason p{color:#e1d4e9;font-size:11px;line-height:1.8}
+    .final{padding-bottom:125px}
+    .final-heart{font-size:34px;color:#efcaff;margin:22px 0;text-shadow:0 0 24px #d58aff}
+    .footer{position:relative;z-index:2;padding:22px;text-align:center;color:#a895b8;font-size:9px;letter-spacing:2px;border-top:1px solid #ffffff0d}
+    @media(max-width:620px){nav{gap:13px;padding:17px 8px}nav a{font-size:8px;letter-spacing:.3px}section{padding:85px 20px}.hero{padding-top:110px}.reasons{grid-template-columns:repeat(2,1fr)}.reason{padding:16px;min-height:125px}}
+    @media(max-width:380px){nav{gap:9px}.reasons{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
-  <div class="sky" id="sky" aria-hidden="true"></div>
-  <div class="glow" aria-hidden="true"></div>
+  <div class="sky" id="sky" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
+  <nav aria-label="Навигация">
+    <a href="#home">ГЛАВНАЯ</a><a href="#story">НАША ИСТОРИЯ</a><a href="#letter">ПИСЬМО</a><a href="#reasons">ПРИЧИНЫ</a>
+  </nav>
   <main>
-    <section class="content">
-      <div class="eyebrow">A little surprise made with love</div>
-      <div class="heart" aria-hidden="true">♡</div>
-      <h1>С Новым годом,<br>моя любимая!</h1>
-      <p class="subtitle">Ещё один год, ещё одна глава нашей истории.<br>И я счастлив, что могу писать её вместе с тобой.</p>
-      <div class="date">16.04.2025 — НАША ИСТОРИЯ ♡</div>
-      <button id="openGift" type="button">ОТКРЫТЬ МОЙ ПОДАРОК</button>
+    <section class="hero" id="home">
+      <div class="content">
+        <div class="eyebrow">A little surprise made with love</div><div class="heart" aria-hidden="true">♡</div>
+        <h1>С Новым годом,<br>моя любимая!</h1>
+        <p class="subtitle">Ещё один год, ещё одна глава нашей истории.<br>И я счастлив, что могу писать её вместе с тобой.</p>
+        <div class="date">16.04.2025 — НАША ИСТОРИЯ ♡</div>
+        <a href="#story"><button type="button">НАЧАТЬ НАШУ ИСТОРИЮ</button></a>
+      </div>
+    </section>
+    <section id="story">
+      <div class="section-inner">
+        <div class="section-kicker">Глава первая</div><h2>С чего всё началось…</h2>
+        <p class="section-intro">Есть даты, которые становятся особенными. Для меня одна из них — 16 апреля 2025 года. День, с которого началась наша общая история.</p>
+        <div class="timeline">
+          <div class="moment"><div class="moment-date">16 АПРЕЛЯ 2025</div><h3>Начало нашей истории ♡</h3><p>С этого дня у меня появилось наше маленькое «мы». И впереди ещё столько страниц, которые нам предстоит написать вместе.</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="letter">
+      <div class="section-inner">
+        <div class="section-kicker">Несколько важных слов</div><h2>Письмо для тебя</h2>
+        <p class="section-intro">Я не всегда могу подобрать идеальные слова, но очень хочу, чтобы ты знала, как много для меня значишь.</p>
+        <div class="letter-card">
+          <p id="letterText">Нажми на кнопку — и я скажу тебе кое-что от всего сердца…</p>
+          <div class="signature" id="signature" hidden>Твой человек ♡</div>
+          <button id="openLetter" type="button">ПРОЧИТАТЬ ПИСЬМО</button>
+        </div>
+      </div>
+    </section>
+    <section id="reasons">
+      <div class="section-inner">
+        <div class="section-kicker">И это только начало</div><h2>Причины, почему я тебя люблю</h2>
+        <p class="section-intro">Некоторые вещи невозможно измерить или объяснить. Но я всё равно попробую собрать хотя бы несколько причин.</p>
+        <div class="reasons">
+          <article class="reason"><span>♡ 01</span><p>За то, что ты есть в моей жизни.</p></article>
+          <article class="reason"><span>♡ 02</span><p>За твою улыбку, которая делает день светлее.</p></article>
+          <article class="reason"><span>♡ 03</span><p>За тепло, которое я чувствую рядом с тобой.</p></article>
+          <article class="reason"><span>♡ 04</span><p>За возможность быть собой и делиться мыслями.</p></article>
+          <article class="reason"><span>♡ 05</span><p>За наши разговоры и маленькие моменты.</p></article>
+          <article class="reason"><span>♡ 06</span><p>За то, что с тобой хочется строить планы.</p></article>
+          <article class="reason"><span>♡ 07</span><p>За нежность, заботу и искренность.</p></article>
+          <article class="reason"><span>♡ 08</span><p>За то, что даже обычный день может стать особенным.</p></article>
+          <article class="reason"><span>♡ 09</span><p>За воспоминания, которые уже стали дорогими.</p></article>
+          <article class="reason"><span>♡ 10</span><p>За то, что рядом с тобой хочется становиться лучше.</p></article>
+          <article class="reason"><span>♡ 11</span><p>За мечты, которыми хочется делиться.</p></article>
+          <article class="reason"><span>♡ 12</span><p>Просто за то, что ты — это ты.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="final">
+      <div class="section-inner">
+        <div class="section-kicker">Продолжение следует…</div><h2>С Новым годом, родная!</h2>
+        <p class="section-intro">Пусть впереди нас ждут новые счастливые моменты, искренний смех, исполнение желаний и ещё больше поводов обнимать друг друга. Я хочу продолжать эту историю — вместе с тобой.</p>
+        <div class="final-heart">♡ ✨ ♡</div>
+        <a href="#home"><button type="button">В НАЧАЛО</button></a>
+      </div>
     </section>
   </main>
-  <div class="footer">MADE WITH LOVE · 2027</div>
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
-    <div class="letter">
-      <h2 id="letterTitle">Моя любимая…</h2>
-      <p>Это маленькое начало большого сюрприза. Я хочу, чтобы в новом году у тебя было как можно больше поводов улыбаться, мечтать и чувствовать себя любимой. Спасибо, что ты есть в моей жизни. ❤️</p>
-      <button class="close" id="closeGift" type="button">ЗАКРЫТЬ</button>
-    </div>
-  </div>
+  <footer class="footer">MADE WITH LOVE · 2027</footer>
   <script>
     const sky=document.getElementById('sky');
-    for(let i=0;i<110;i++){
-      const s=document.createElement('i');s.className='star';
-      const size=Math.random()*2+1;
-      s.style.width=size+'px';s.style.height=size+'px';
-      s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
-      s.style.animationDelay=Math.random()*3+'s';sky.appendChild(s);
-    }
-    function snow(){
-      const f=document.createElement('span');f.className='snow';f.textContent=Math.random()>.5?'❄':'✧';
-      f.style.left=Math.random()*100+'vw';f.style.fontSize=(Math.random()*9+8)+'px';
-      f.style.animationDuration=(Math.random()*5+6)+'s';document.body.appendChild(f);
-      setTimeout(()=>f.remove(),12000);
-    }
-    setInterval(snow,350);
-    const modal=document.getElementById('modal');
-    document.getElementById('openGift').addEventListener('click',()=>modal.classList.add('open'));
-    document.getElementById('closeGift').addEventListener('click',()=>modal.classList.remove('open'));
-    modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+    for(let i=0;i<100;i++){const s=document.createElement('i');s.className='star';const size=Math.random()*2+1;s.style.width=size+'px';s.style.height=size+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';sky.appendChild(s)}
+    function snow(){const f=document.createElement('span');f.className='snow';f.textContent=Math.random()>.5?'❄':'✧';f.style.left=Math.random()*100+'vw';f.style.fontSize=(Math.random()*9+8)+'px';f.style.animationDuration=(Math.random()*5+6)+'s';document.body.appendChild(f);setTimeout(()=>f.remove(),12000)}
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(snow,500);
+    const message='С Новым годом, моя любимая! ❤️\n\nЯ хочу поблагодарить тебя за то, что ты стала частью моей жизни. За каждый момент, за улыбки, за тепло и за всё хорошее, что связано с тобой.\n\nЯ не знаю, каким будет каждый следующий день, но знаю одно: мне очень хочется встречать их рядом с тобой. Пусть в новом году у тебя будет больше счастья, спокойствия, вдохновения и исполнения самых заветных желаний. А я постараюсь делать всё, чтобы рядом со мной ты чаще улыбалась.\n\nЯ люблю тебя. И это только начало нашей истории.';
+    const letterText=document.getElementById('letterText');const signature=document.getElementById('signature');const letterButton=document.getElementById('openLetter');let typing=false;
+    letterButton.addEventListener('click',()=>{if(typing)return;typing=true;letterButton.hidden=true;letterText.textContent='';let i=0;function type(){if(i<message.length){letterText.textContent+=message[i++];setTimeout(type,24)}else{signature.hidden=false;typing=false}}type()});
   </script>
 </body>
 </html>
