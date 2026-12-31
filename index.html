@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160f2c">
+  <meta name="description" content="Маленький новогодний подарок, сделанный с любовью.">
+  <title>Для тебя ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;overflow:hidden;color:#fff;font-family:Montserrat,sans-serif;background:radial-gradient(ellipse at 50% 38%,#402452 0%,transparent 48%),linear-gradient(145deg,#100b20,#21112f 55%,#100b20)}
+    .sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+    .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite alternate}
+    @keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:.9;transform:scale(1.4)}}
+    .snow{position:fixed;top:-20px;color:#fff;opacity:.7;pointer-events:none;animation:fall linear forwards}
+    @keyframes fall{to{transform:translate3d(35px,110vh,0) rotate(360deg);opacity:0}}
+    .glow{position:fixed;width:380px;height:380px;border-radius:50%;background:#a45acb;filter:blur(130px);opacity:.13;left:50%;top:48%;transform:translate(-50%,-50%);pointer-events:none}
+    main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:30px 22px;text-align:center}
+    .content{max-width:760px;animation:appear 1.3s ease both}
+    @keyframes appear{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    .eyebrow{margin-bottom:28px;color:#d7b6ed;font-size:10px;letter-spacing:5px;text-transform:uppercase}
+    .heart{display:inline-block;margin-bottom:18px;font-size:48px;color:#f2caff;text-shadow:0 0 25px #d58aff;animation:pulse 2.2s ease-in-out infinite}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+    h1{font-family:"Great Vibes",cursive;font-size:clamp(58px,10vw,100px);font-weight:400;line-height:1.12;background:linear-gradient(90deg,#fff,#e8baff,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:22px}
+    .subtitle{max-width:570px;margin:auto;color:#d1c2df;font-size:13px;font-weight:300;line-height:2;letter-spacing:.35px}
+    .date{margin:28px 0 38px;color:#d9a9ef;font-size:11px;letter-spacing:3px}
+    button{padding:16px 30px;border:1px solid rgba(235,190,255,.55);border-radius:50px;background:linear-gradient(135deg,#a76acb,#74469d);color:#fff;font:500 10px Montserrat,sans-serif;letter-spacing:2px;cursor:pointer;box-shadow:0 8px 35px #a76acb30;transition:transform .25s,box-shadow .25s}
+    button:hover{transform:translateY(-3px);box-shadow:0 12px 40px #c28ae966}
+    button:focus-visible{outline:2px solid #fff;outline-offset:5px}
+    .footer{position:fixed;z-index:2;bottom:22px;left:0;right:0;text-align:center;color:#a895b8;font-size:9px;letter-spacing:2px}
+    .modal{position:fixed;z-index:5;inset:0;display:none;place-items:center;padding:22px;background:#0c0818c9;backdrop-filter:blur(9px)}
+    .modal.open{display:grid}
+    .letter{position:relative;width:min(100%,480px);padding:38px 28px;border:1px solid #d5a5ef55;border-radius:24px;background:linear-gradient(145deg,#30203f,#1b1229);box-shadow:0 20px 80px #0008;text-align:center;animation:appear .35s ease both}
+    .letter h2{font:400 44px "Great Vibes",cursive;color:#efcaff;margin-bottom:15px}
+    .letter p{font-size:13px;line-height:1.9;color:#e1d4e9}
+    .close{margin-top:24px;padding:12px 22px;background:transparent}
+    @media(max-width:480px){.eyebrow{letter-spacing:3px}.subtitle{font-size:12px}.date{font-size:10px;letter-spacing:2px}.letter{padding:32px 22px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <main>
+    <section class="content">
+      <div class="eyebrow">A little surprise made with love</div>
+      <div class="heart" aria-hidden="true">♡</div>
+      <h1>С Новым годом,<br>моя любимая!</h1>
+      <p class="subtitle">Ещё один год, ещё одна глава нашей истории.<br>И я счастлив, что могу писать её вместе с тобой.</p>
+      <div class="date">16.04.2025 — НАША ИСТОРИЯ ♡</div>
+      <button id="openGift" type="button">ОТКРЫТЬ МОЙ ПОДАРОК</button>
+    </section>
+  </main>
+  <div class="footer">MADE WITH LOVE · 2027</div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <div class="letter">
+      <h2 id="letterTitle">Моя любимая…</h2>
+      <p>Это маленькое начало большого сюрприза. Я хочу, чтобы в новом году у тебя было как можно больше поводов улыбаться, мечтать и чувствовать себя любимой. Спасибо, что ты есть в моей жизни. ❤️</p>
+      <button class="close" id="closeGift" type="button">ЗАКРЫТЬ</button>
+    </div>
+  </div>
+  <script>
+    const sky=document.getElementById('sky');
+    for(let i=0;i<110;i++){
+      const s=document.createElement('i');s.className='star';
+      const size=Math.random()*2+1;
+      s.style.width=size+'px';s.style.height=size+'px';
+      s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+      s.style.animationDelay=Math.random()*3+'s';sky.appendChild(s);
+    }
+    function snow(){
+      const f=document.createElement('span');f.className='snow';f.textContent=Math.random()>.5?'❄':'✧';
+      f.style.left=Math.random()*100+'vw';f.style.fontSize=(Math.random()*9+8)+'px';
+      f.style.animationDuration=(Math.random()*5+6)+'s';document.body.appendChild(f);
+      setTimeout(()=>f.remove(),12000);
+    }
+    setInterval(snow,350);
+    const modal=document.getElementById('modal');
+    document.getElementById('openGift').addEventListener('click',()=>modal.classList.add('open'));
+    document.getElementById('closeGift').addEventListener('click',()=>modal.classList.remove('open'));
+    modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+  </script>
+</body>
+</html>
